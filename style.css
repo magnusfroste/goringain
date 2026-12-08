@@ -128,3 +128,9 @@ details.vuxen p { margin: 8px 0; }
   #spel .plan { grid-area: plan; align-self: stretch; }
   #spel .verktyg { grid-area: verktyg; flex-direction: column; align-items: stretch; justify-content: flex-start; }
 }
+
+/* ---------- Kotten's corner ----------
+   On skolappar.org Kotten, Skolappar's home button, floats at the top left. The 80 × 80 px there
+   (inside the safe edges) stay empty on every screen: top rows are at least 80 px tall and start
+   88 px in, screens without a top row start 80 px down. */
+.spelrad { min-height: 72px; padding-left: 76px; }
