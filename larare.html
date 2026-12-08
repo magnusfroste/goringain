@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go – ringa in – för lärare och vuxna</title>
+<meta name="description" content="Go (wéiqí, baduk, igo) på 9 × 9 – regler, vad eleven tränar, Lgr22, källor och diskussionsfrågor för lärare.">
+<link rel="icon" href="icon-180.png">
+<style>
+  :root { --ink:#3f3628; --muted:#7d6f57; --cream:#fffaf0; --accent:#2f5d50; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4e7c9; color:var(--ink);
+         font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif; line-height:1.6; }
+  main { max-width:760px; margin:0 auto; padding:28px 16px 60px; }
+  h1 { font-size:30px; margin:12px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  section { background:var(--cream); border-radius:18px; padding:18px 20px; margin:16px 0;
+            box-shadow:0 2px 0 rgba(63,54,40,.08); }
+  h2 { font-size:20px; margin:0 0 10px; }
+  ul, ol { margin:0; padding-left:22px; }
+  li { margin:5px 0; }
+  a { color:#6b3b1f; }
+  a.btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+          padding:12px 20px; border-radius:14px; font-weight:800; margin-top:8px; }
+  .citat { border-left:5px solid #f2c14e; padding:6px 0 6px 14px; color:#6b6046; }
+  .osaker { background:#fff4cf; border:2px dashed #d9a520; border-radius:14px; padding:10px 14px; }
+  .kalla { font-size:15px; color:var(--muted); }
+  .zh { font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif; }
+  footer { color:var(--muted); font-size:14px; margin-top:28px; text-align:center; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Go – ringa in</h1>
+  <p class="sub">Go är ett strategispel för två från Kina, också Koreas och Japans: <span class="zh" lang="zh-Hans">围棋</span>
+  <i>wéiqí</i>, <span lang="ko">바둑</span> <i>baduk</i>, <span lang="ja">囲碁</span> <i>igo</i>. Svart och vit lägger
+  stenar och försöker ringa in. Appen börjar med varianten <i>Fånga först</i>. För åk 4–9.</p>
+  <a class="btn" href="./">Öppna spelet</a>
+
+  <section>
+    <h2>Regler – så som appen spelar dem</h2>
+    <ul>
+      <li>Brädet har 9 × 9 linjer. Svart börjar, sedan turas man om att lägga en sten på en tom korsning. Stenar flyttas aldrig.</li>
+      <li>De tomma grannpunkterna rakt upp, ner och åt sidorna är stenens <b>friheter</b>. Stenar som sitter ihop i rad är en
+      grupp och delar friheter.</li>
+      <li>Tar motståndaren den sista friheten <b>fångas</b> stenen eller gruppen och tas bort.</li>
+      <li>Man får inte lägga en sten där den inte har någon frihet – om den inte samtidigt fångar något.</li>
+      <li><b>Ko:</b> man får inte direkt ta tillbaka en enda sten som just tog en av ens egna. Man måste spela någon annanstans först.</li>
+      <li><b>Fånga först</b> (för nybörjare, åk 4–6): den som fångar först vinner.</li>
+      <li><b>Hela spelet</b> (åk 7–9): man kan passa. När båda passar efter varandra räknas poängen: egna stenar + tomma
+      punkter som bara ens egna stenar gränsar till (områdesräkning). Flest poäng vinner. Förenkling: döda stenar tas inte bort
+      automatiskt – fånga dem innan ni passar – och vit får inga extrapoäng (i riktiga partier får vit oftast 6,5–7,5 poäng,
+      <i>komi</i>, eftersom svart börjar).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Så är appen byggd</h2>
+    <ul>
+      <li><b>Lär dig att fånga</b>: sex uppgifter – lägga en sten, friheter, fånga en grupp, rädda sin sten, hörnet och att ringa in.</li>
+      <li><b>Spela mot Kotten</b>, <i>Snäll</i> eller <i>Klurig</i>. Kotten provspelar tusentals slumpade partier från varje
+      möjligt drag (Monte Carlo) och väljer det som oftast vann. <i>Snäll</i> tänker kort, missar ofta att rädda sina stenar och
+      tar inte alltid chansen att fånga – den går att slå. <i>Klurig</i> tänker längre, fångar alltid när den kan och lägger inte
+      stenar som är lätta att fånga.</li>
+      <li><b>Två spelare</b> på samma skärm. ”Visa friheter” skriver antalet friheter på varje sten.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Vad eleven tränar</h2>
+    <ul>
+      <li><b>Räkna friheter</b> och se grupper – mönster och rumsuppfattning.</li>
+      <li><b>Area och att ringa in</b>: vilka punkter är omringade, och hur många är de?</li>
+      <li><b>Att planera</b> flera drag framåt och se vad motspelaren hotar.</li>
+      <li><b>Att vinna och förlora</b> med ett spel där ingen tur finns – bara val.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Koppling till Lgr22</h2>
+    <ul>
+      <li><b>Matematik</b> (alla stadier): strategier för problemlösning; geometri – mönster, area och omkrets i ett rutnät.</li>
+      <li><b>Historia</b>: från närområdet till världen; åk 7–9 tar upp högkulturer i Asien
+      (<a href="https://www.skolverket.se/download/18.68c99c081804c5929ea1376/1652438374459/pdf9789.pdf">Skolverket, Kommentarmaterial till kursplanen i historia, 2022</a>).</li>
+      <li><b>Geografi / SO</b>: Kina, Korea och Japan på kartan – ett spel som delas av tre länder.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Kulturen och historien</h2>
+    <ul>
+      <li>Det äldsta skriftliga omnämnandet finns i krönikan Zuo Zhuan, omkring 548 f.Kr. Go är kanske det äldsta brädspelet som
+      fortfarande spelas i samma form. (<a href="https://en.wikipedia.org/wiki/History_of_Go">Wikipedia: History of Go</a>)</li>
+      <li><i>Wéiqí</i> betyder ungefär ”inringningsspelet”. ”Go” kommer av japanska <i>igo</i>; i Korea heter det <i>baduk</i>.
+      Spelet kom till Korea på 400–600-talet och till Japan på 600-talet. (samma källa)</li>
+      <li>Ett bräde från en grav från östra Han-dynastin hade 17 × 17 linjer, och i Tibet spelade man länge på 17 × 17. (samma källa)</li>
+    </ul>
+    <p class="osaker"><b>Vi vet inte säkert:</b> det finns sagor om att en kejsare hittade på spelet för att lära sin son. Det
+    är berättelser – ingen vet vem som uppfann Go. Presentera spelet som delat av Kina, Korea och Japan.</p>
+  </section>
+
+  <section>
+    <h2>Frågor att prata om</h2>
+    <ol>
+      <li>Varför är det lättare att fånga en sten i hörnet än mitt på brädet?</li>
+      <li>Hur många friheter kan en sten ha som mest? En grupp med två stenar?</li>
+      <li>Samma spel har tre namn i tre länder. Vet ni andra saker som har olika namn i olika länder?</li>
+      <li>Hur kan man veta att ett spel är 2 500 år gammalt? Vad räknas som en källa?</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>AI och data</h2>
+    <p>Texten, reglerna, Kottens tips och spelets datorspelare skrevs med hjälp av AI när spelet
+    byggdes och ligger färdiga i appen. När eleven spelar skickas ingenting till någon AI: Kotten är en
+    liten regelstyrd datorspelare som räknar i webbläsaren. Inget barns data lämnar enheten, och
+    eleven kan därför aldrig få ett oväntat svar. Fakta i texten har källor ovan; det vi inte vet
+    säkert är markerat.</p>
+  </section>
+
+  <section>
+    <h2>Bra att veta</h2>
+    <ul>
+      <li>Inga konton, ingen reklam, inga köp och ingen tidspress.</li>
+      <li>Fungerar på iPad, telefon och dator, stående och liggande, och offline efter första besöket.</li>
+      <li>Kartan bygger på Natural Earth (fri att använda). Bilderna visar material – trä, sten och metall – aldrig människor i dräkt.</li>
+      <li>Ingår i serien <b>Världens spel</b>: traditionella spel från hela världen, med samma kort om var spelet kommer ifrån.</li>
+    </ul>
+  </section>
+
+  <footer>Version 1 · uppdaterad 2026-12-08 · <a href="./">Till spelet</a></footer>
+</main>
+</body>
+</html>

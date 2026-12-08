@@ -1,0 +1,16 @@
+{
+  "name": "Go – ringa in",
+  "short_name": "Go",
+  "description": "Ett av världens äldsta brädspel: fånga stenar och ringa in områden, mot Kotten eller en kompis.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4e7c9",
+  "theme_color": "#2f5d50",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

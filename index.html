@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Go – ringa in</title>
+<meta name="description" content="Go (wéiqí 围棋, baduk, igo) är ett av världens äldsta brädspel, från Kina och spelat i Korea och Japan. Lär dig friheter och att fånga stenar, spela Fånga först eller hela spelet på 9 × 9 mot Kotten eller en kompis. Fungerar offline.">
+<meta name="theme-color" content="#2f5d50">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-08">
+<link rel="canonical" href="https://goringain.skolappar.org/">
+<meta property="og:title" content="Go – ringa in">
+<meta property="og:description" content="Ett av världens äldsta brädspel. Fånga stenar, ringa in områden och spela mot Kotten eller en kompis på 9 × 9.">
+<meta property="og:url" content="https://goringain.skolappar.org/">
+<meta property="og:image" content="https://goringain.skolappar.org/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --accent: #2f5d50; }
+  .bradet { width: 100%; height: auto; max-width: 600px; max-height: calc(100dvh - 250px); display: block; touch-action: manipulation; }
+  @media (orientation: landscape) and (min-width: 760px) { .bradet { max-height: calc(100dvh - 110px); max-width: 680px; } }
+  .bradet .tra { fill: #e2bd78; stroke: #b08a4a; stroke-width: 3; }
+  .bradet .linjer line { stroke: #5b4122; stroke-width: 1.8; }
+  .bradet .hoshi { fill: #5b4122; }
+  .bradet .punkt { fill: transparent; cursor: pointer; }
+  .bradet .skugga { fill: rgba(0, 0, 0, .22); pointer-events: none; }
+  .bradet .sten { pointer-events: none; }
+  .bradet .sten.vit { stroke: #b9b2a3; stroke-width: 1; }
+  .bradet .senast { fill: none; stroke: #2b2b2b; stroke-width: 3; pointer-events: none; }
+  .bradet .senast.ljus { stroke: #f3f0e8; }
+  .bradet .senast.yttre { stroke: #e07b2a; stroke-width: 3; }
+  .bradet .frihet { fill: #3f8f6b; opacity: .85; pointer-events: none; }
+  .bradet .frital { font-size: 18px; font-weight: 800; text-anchor: middle; fill: #222; pointer-events: none; }
+  .bradet .frital.ljus { fill: #fff; }
+  .bradet .frital.fara { fill: #d62b1f; }
+  .bradet .omr { pointer-events: none; opacity: .8; }
+  .bradet .omr.svart { fill: #1d1d1d; } .bradet .omr.vit { fill: #fbfbf6; stroke: #888; stroke-width: 1; }
+  .fangade { text-align: center; font-weight: 700; color: var(--muted); min-height: 22px; margin: 4px 0 0; }
+  #plan { flex-direction: column; }
+</style>
+</head>
+<body>
+<section id="meny" class="skarm aktiv">
+  <header class="topp">
+    <h1>Go – ringa in</h1>
+    <p class="under">Ett av världens äldsta brädspel</p>
+  </header>
+  <div class="kotte-rad">
+    <canvas class="kotte" id="menyKotte" width="84" height="84" aria-hidden="true"></canvas>
+    <p class="prat">Hej! Svarta och vita stenar. Den som fångar en sten – eller ringar in mest – vinner.</p>
+  </div>
+  <nav class="val">
+    <button class="knapp stor" id="larDig">Lär dig att fånga</button>
+    <p class="rubrik-liten">Vilket spel?</p>
+    <div class="niva" id="spelval">
+      <button class="knapp vald" data-v="fanga">Fånga först</button>
+      <button class="knapp" data-v="hela">Hela spelet</button>
+    </div>
+    <p class="rubrik-liten">Hur klurig ska Kotten vara?</p>
+    <div class="niva" id="nivaer">
+      <button class="knapp vald" data-v="snall">Snäll</button>
+      <button class="knapp" data-v="klurig">Klurig</button>
+    </div>
+    <button class="knapp stor" id="motKotten">Spela mot Kotten</button>
+    <button class="knapp" id="tvaSpelare">Två spelare</button>
+  </nav>
+  <section class="kort" id="ursprung"></section>
+  <details class="vuxen">
+    <summary>För dig som är vuxen</summary>
+    <p><b>Vad är spelet?</b> Go är ett spel för två där man turas om att lägga stenar på korsningarna. En sten
+    eller grupp som saknar tomma grannpunkter (friheter) fångas. Barnet börjar med <i>Fånga först</i> – den som
+    fångar först vinner – och kan sedan spela hela spelet på 9 × 9, där den som ringat in mest vinner.</p>
+    <p><b>Var kommer det ifrån?</b> Kina, där det nämns för ungefär 2 500 år sedan. Spelet är också Koreas och
+    Japans – där heter det baduk och igo.</p>
+    <p>Kotten är en liten datorspelare som provspelar tusentals slumpade partier i webbläsaren. Inga konton,
+    ingen reklam, inget lämnar enheten. <a href="larare.html">Lärarsidan: regler, Lgr22 och källor</a></p>
+  </details>
+  <p class="fot">Version 1 · uppdaterad 2026-12-08 · <a href="larare.html">För lärare</a></p>
+</section>
+
+<section id="spel" class="skarm">
+  <div class="spelrad">
+    <button class="knapp ikon" id="hem" aria-label="Till menyn">⌂</button>
+    <div class="titel" id="titel">Go</div>
+    <span class="ikon" aria-hidden="true"></span>
+  </div>
+  <div class="besked">
+    <canvas class="kotte" id="spelKotte" width="60" height="60" aria-hidden="true"></canvas>
+    <p class="prat" id="prat" aria-live="polite"></p>
+  </div>
+  <div class="plan" id="plan">
+    <svg class="bradet" id="bradet" role="group" aria-label="Brädet, 9 gånger 9"></svg>
+    <p class="fangade" id="fangade"></p>
+  </div>
+  <div class="verktyg">
+    <button class="knapp liten dold" id="passa">Passa</button>
+    <button class="knapp liten" id="friKnapp">Visa friheter</button>
+    <button class="knapp liten stor dold" id="nasta">Nästa</button>
+  </div>
+</section>
+
+<script src="kotten.js"></script>
+<script src="sma-ljud.js"></script>
+<script src="ursprung.js"></script>
+<script src="go-motor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
