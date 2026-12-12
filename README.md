@@ -1,16 +1,28 @@
-# Go – ringa in
+# Go
 
-Go – *wéiqí* (围棋), *baduk* (바둑), *igo* (囲碁) – på 9 × 9 för åk 4–9. Lektioner om friheter och att fånga,
-**Fånga först** (den som fångar först vinner) och **Hela spelet** (områdesräkning), mot Kotten eller två spelare.
-Del av serien **Världens spel** på skolappar.org.
+Go (wéiqí 围棋, baduk, igo) är ett av världens äldsta brädspel, från Kina och spelat i Korea och Japan. Lär dig friheter och att fånga stenar, spela Fånga först eller hela spelet på 9 × 9 mot Kotten eller en kompis. Fungerar offline.
 
-- `index.html` – meny, kortet ”Var kommer spelet ifrån?”, spelet (SVG).
-- `go-motor.js` – regler och Kottens Monte-Carlo-spelare, utan DOM (fungerar också i Node).
-- `go-worker.js` – Kotten tänker i en Web Worker så att sidan aldrig fryser (utan Worker: samma kod i sidan).
-- `app.js` – brädet, lektionerna, Kotten, två spelare, testkroken `window.__go`.
-- `ursprung.js` + `style.css` – seriens ram, likadan i alla spel i serien.
-- `kotten.js`, `kotten/`, `sma-ljud.js` – maskoten och de små ljuden (samma filer som i de andra apparna).
-- `larare.html`, `sw.js`, `manifest.webmanifest`, `Dockerfile`, `deploy/nginx.conf`.
+![Go](https://www.skolappar.org/images/268806e9be35497b005225b0eb314036.png)
+
+**Spela:** https://goringain.skolappar.org · **På Skolappar:** [skolappar.org/app/goringain](https://www.skolappar.org/app/goringain) · öppen källkod (MIT)
+
+## Läroplanen
+
+Go är gjord efter svensk läroplan (Lgr22) men är ännu inte kopplad till ett visst centralt innehåll på Skolappar.
+
+## Om Skolappar
+
+Go är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Go körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
+
+Det finns också en `Dockerfile` för att köra appen i en container.
 
 ## Regler (så som appen spelar dem)
 
@@ -55,3 +67,13 @@ barnet kan därför aldrig få ett oväntat svar.
 
 Statisk sida, `Dockerfile` + `deploy/nginx.conf` (nginx på port 8080). Adress när den publiceras:
 https://goringain.skolappar.org/
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
